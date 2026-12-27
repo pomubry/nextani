@@ -1,0 +1,10 @@
+# Allow all standard search engine crawlers (Google, Bing, etc.)
+User-agent: *
+Allow: /
+
+# Explicitly block heavy SEO scrapers/auditors that burn origin bandwidth
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
