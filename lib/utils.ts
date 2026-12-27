@@ -32,6 +32,34 @@ export function setLightMode() {
   document.documentElement.classList.remove("dark");
 }
 
+// ===== Caching
+
+export function setPageCacheHeaders(
+  res: import("http").ServerResponse,
+  query: Record<string, unknown>,
+  edgeMaxAgeSeconds: number = 1800,
+  searchBrowserMaxAgeSeconds: number = 600,
+) {
+  const hasSearchParams = Object.keys(query).some((key) => {
+    const val = query[key];
+    return val !== undefined && val !== "" && val !== 1 && val !== "1";
+  });
+
+  if (hasSearchParams) {
+    res.setHeader(
+      "Cache-Control",
+      `public, max-age=${searchBrowserMaxAgeSeconds}, must-revalidate`,
+    );
+    res.setHeader("Cloudflare-CDN-Cache-Control", "no-store");
+  } else {
+    res.setHeader("Cache-Control", "public, max-age=0, must-revalidate");
+    res.setHeader(
+      "Cloudflare-CDN-Cache-Control",
+      `public, s-maxage=${edgeMaxAgeSeconds}, stale-while-revalidate=86400`,
+    );
+  }
+}
+
 // ===== Homepage
 
 export function getCurrentYear() {

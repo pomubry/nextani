@@ -19,7 +19,7 @@ import NoData from "@/components/generic/NoData";
 
 import { useNewURL } from "@/lib/hooks";
 import { fetchStaff } from "@/lib/query/queryVoiceActor";
-import { cleanStaffQuery } from "@/lib/utils";
+import { cleanStaffQuery, setPageCacheHeaders } from "@/lib/utils";
 import { staffSchema } from "@/lib/validation";
 import type { NextPageWithLayout } from "@/lib/types";
 
@@ -54,6 +54,8 @@ export const getServerSideProps = (async (context) => {
       notFound: true,
     };
   }
+
+  setPageCacheHeaders(context.res, context.query, 3600);
 
   return {
     props: {

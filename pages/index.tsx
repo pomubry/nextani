@@ -19,7 +19,11 @@ import NoData from "@/components/generic/NoData";
 
 import { useNewURL } from "@/lib/hooks";
 import { fetchHome } from "@/lib/query/queryHome";
-import { cleanClientHomeSearchParams, getServerHomeQuery } from "@/lib/utils";
+import {
+  cleanClientHomeSearchParams,
+  getServerHomeQuery,
+  setPageCacheHeaders,
+} from "@/lib/utils";
 import { clientHomeSearchParamsSchema } from "@/lib/validation";
 import type { NextPageWithLayout } from "@/lib/types";
 
@@ -51,6 +55,8 @@ export const getServerSideProps = (async (context) => {
       notFound: true,
     };
   }
+
+  setPageCacheHeaders(context.res, context.query, 1800);
 
   return {
     props: {

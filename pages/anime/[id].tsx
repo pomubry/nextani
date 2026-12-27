@@ -21,7 +21,7 @@ import NoData from "@/components/generic/NoData";
 import { fetchAnime } from "@/lib/query/queryAnime";
 import type { NextPageWithLayout } from "@/lib/types";
 import { animeSchema } from "@/lib/validation";
-import { cleanAnimeQuery } from "@/lib/utils";
+import { cleanAnimeQuery, setPageCacheHeaders } from "@/lib/utils";
 import { useNewURL } from "@/lib/hooks";
 
 interface GSSP {
@@ -54,6 +54,8 @@ export const getServerSideProps = (async (context) => {
       notFound: true,
     };
   }
+
+  setPageCacheHeaders(context.res, context.query, 1800);
 
   return {
     props: {

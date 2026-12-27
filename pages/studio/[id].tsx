@@ -20,7 +20,11 @@ import NoData from "@/components/generic/NoData";
 
 import { useNewURL } from "@/lib/hooks";
 import { fetchStudio } from "@/lib/query/queryStudio";
-import { cleanStudioQuery, objToUrlSearchParams } from "@/lib/utils";
+import {
+  cleanStudioQuery,
+  objToUrlSearchParams,
+  setPageCacheHeaders,
+} from "@/lib/utils";
 import { studioQuerySchema } from "@/lib/validation";
 import type { NextPageWithLayout } from "@/lib/types";
 
@@ -54,6 +58,8 @@ export const getServerSideProps = (async (context) => {
       notFound: true,
     };
   }
+
+  setPageCacheHeaders(context.res, context.query, 3600);
 
   return {
     props: {
