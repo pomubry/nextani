@@ -42,7 +42,13 @@ export function setPageCacheHeaders(
 ) {
   const hasSearchParams = Object.keys(query).some((key) => {
     const val = query[key];
-    return val !== undefined && val !== "" && val !== 1 && val !== "1";
+    return (
+      val !== undefined &&
+      val !== "" &&
+      val !== 1 &&
+      val !== "1" &&
+      key !== "id"
+    );
   });
 
   if (hasSearchParams) {
