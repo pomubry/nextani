@@ -56,12 +56,12 @@ export function setPageCacheHeaders(
       "Cache-Control",
       `public, max-age=${searchBrowserMaxAgeSeconds}, must-revalidate`,
     );
-    res.setHeader("Cloudflare-CDN-Cache-Control", "no-store");
+    res.setHeader("Vercel-CDN-Cache-Control", "no-store");
   } else {
     res.setHeader("Cache-Control", "public, max-age=0, must-revalidate");
     res.setHeader(
-      "Cloudflare-CDN-Cache-Control",
-      `public, s-maxage=${edgeMaxAgeSeconds}, stale-while-revalidate=86400`,
+      "Vercel-CDN-Cache-Control",
+      `public, max-age=${edgeMaxAgeSeconds}, stale-while-revalidate=86400`,
     );
   }
 }
